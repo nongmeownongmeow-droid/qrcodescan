@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#281536">
+<title>MeowShop | ช่องทางการชำระเงิน</title>
+<link rel="icon" href="./logo.PNG">
+
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#1b102c;
+--glow:#64346f;
+--panel:#2c1b40;
+--accent:#e3b4ff;
+--accent2:#ffb7e2;
+--ink:#fff5ff;
+--muted:#e0cdeb;
+--line:#ba84d766;
+--dark:#542365;
+}
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+min-height:100vh;
+color:var(--ink);
+font-family:'Mitr',sans-serif;
+background:
+radial-gradient(ellipse at top left,var(--glow),transparent 65%),
+var(--bg);
+background-attachment:fixed;
+overflow-x:hidden;
+}
+
+button,input{
+font-family:inherit;
+}
+
+button{
+cursor:pointer;
+touch-action:manipulation;
+}
+
+button:disabled{
+opacity:.4;
+cursor:not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible{
+outline:2px solid var(--accent);
+outline-offset:3px;
+}
+
+.container{
+width:min(1100px,100%);
+margin:auto;
+padding:22px 16px 40px;
+}
+
+header{
+text-align:center;
+margin-bottom:24px;
+}
+
+.logo{
+display:block;
+width:min(380px,90%);
+height:115px;
+object-fit:contain;
+margin:0 auto;
+filter:drop-shadow(0 0 16px var(--accent2));
+}
+
+.logo-fallback{
+font-family:'Fredoka',sans-serif;
+font-size:60px;
+font-weight:600;
+color:var(--accent);
+text-shadow:0 0 24px var(--accent2);
+}
+
+h1{
+font-size:25px;
+font-weight:600;
+margin:10px 0;
+}
+
+h2{
+font-size:18px;
+font-weight:500;
+margin:0 0 15px;
+}
+
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+gap:24px;
+align-items:start;
+}
+
+.control-panel{
+padding:20px;
+border:1px solid var(--line);
+border-radius:24px;
+background:var(--panel);
+box-shadow:0 0 25px #00000035;
+}
+
+/* ======================
+   ระบบเลือกธีม
+====================== */
+
+.theme-options{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+
+.theme-btn{
+display:flex;
+align-items:center;
+gap:10px;
+width:100%;
+min-height:68px;
+padding:10px;
+text-align:left;
+border:1px solid var(--line);
+border-radius:15px;
+background:var(--bg);
+color:white;
+transition:.2s;
+}
+
+.theme-btn.selected{
+outline:2px solid var(--accent);
+box-shadow:0 0 16px var(--line);
+}
+
+.theme-color{
+width:32px;
+height:32px;
+border-radius:50%;
+flex-shrink:0;
+border:1px solid #ffffff88;
+}
+
+.theme-name{
+display:block;
+font-size:13px;
+font-weight:500;
+}
+
+.theme-desc{
+display:block;
+font-size:10px;
+color:var(--muted);
+}
+
+#themeStatus{
+font-size:12px;
+color:var(--accent);
+margin-top:14px;
+}
+
+/* ======================
+   ช่องกรอกข้อมูล
+====================== */
+
+label{
+display:block;
+font-size:14px;
+margin:18px 0 7px;
+}
+
+input{
+width:100%;
+min-width:0;
+padding:14px;
+font-size:16px;
+color:white;
+background:var(--bg);
+border:1px solid var(--line);
+border-radius:13px;
+}
+
+input::placeholder{
+color:var(--muted);
+opacity:.65;
+}
+
+.quick{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:8px;
+margin:12px 0 18px;
+}
+
+.quick button,
+.secondary{
+padding:11px 5px;
+font-size:13px;
+color:white;
+background:var(--bg);
+border:1px solid var(--line);
+border-radius:12px;
+}
+
+.primary{
+display:block;
+width:100%;
+padding:16px 10px;
+font-size:17px;
+font-weight:600;
+border:0;
+border-radius:15px;
+color:var(--dark);
+background:linear-gradient(110deg,var(--accent),var(--accent2),var(--accent));
+box-shadow:0 0 18px var(--line);
+}
+
+button:not(:disabled):active{
+transform:scale(.98);
+}
+
+#status{
+min-height:20px;
+font-size:12px;
+color:var(--accent);
+line-height:1.8;
+}
+
+/* ======================
+   ตัวอย่างการ์ด
+====================== */
+
+.preview{
+width:100%;
+max-width:465px;
+margin:auto;
+}
+
+canvas{
+display:block;
+width:100%;
+height:auto;
+aspect-ratio:9/16;
+border-radius:22px;
+border:1px solid var(--accent);
+box-shadow:
+0 0 15px var(--line),
+0 0 35px var(--line);
+}
+
+.actions{
+margin-top:16px;
+}
+
+.tools{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:9px;
+margin-top:10px;
+}
+
+.tools button{
+min-height:48px;
+}
+
+/* ======================
+   ประวัติ
+====================== */
+
+details{
+margin-top:22px;
+padding-top:16px;
+border-top:1px solid var(--line);
+}
+
+summary{
+font-size:15px;
+color:var(--accent);
+cursor:pointer;
+}
+
+.entry{
+padding:12px 0;
+border-bottom:1px solid var(--line);
+font-size:13px;
+overflow-wrap:anywhere;
+}
+
+.entry button{
+margin:8px 7px 0 0;
+padding:7px 13px;
+}
+
+.history-buttons{
+display:flex;
+gap:8px;
+margin-top:14px;
+}
+
+.history-buttons button{
+flex:1;
+}
+
+.hint{
+color:var(--muted);
+font-size:12px;
+text-align:center;
+line-height:1.8;
+}
+
+/* ======================
+   ดาววิบวับ
+====================== */
+
+#stars{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:-1;
+}
+
+.star{
+position:absolute;
+color:var(--accent);
+text-shadow:0 0 12px var(--accent2);
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{
+opacity:.15;
+transform:scale(.6);
+}
+to{
+opacity:1;
+transform:scale(1.2);
+}
+}
+
+/* ======================
+   รองรับมือถือ
+====================== */
+
+@media(max-width:760px){
+
+.container{
+max-width:490px;
+padding:16px 14px 30px;
+}
+
+.layout{
+grid-template-columns:1fr;
+gap:22px;
+}
+
+.control-panel{
+padding:16px;
+}
+
+.logo{
+height:100px;
+}
+
+h1{
+font-size:22px;
+}
+
+.theme-btn{
+min-height:60px;
+padding:9px;
+}
+
+.theme-color{
+width:27px;
+height:27px;
+}
+
+}
+
+@media(max-width:340px){
+
+.container{
+padding:12px 10px;
+}
+
+.control-panel{
+padding:12px;
+}
+
+.theme-name{
+font-size:12px;
+}
+
+.theme-btn{
+gap:6px;
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+*{
+animation:none!important;
+transition:none!important;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars" aria-hidden="true"></div>
+
+<main class="container">
+
+<header>
+
+<img
+id="logo"
+class="logo"
+src="./logo.PNG"
+alt="MeowShop"
+>
+
+<div
+id="logoFallback"
+class="logo-fallback"
+hidden
+>MeowShop</div>
+
+<h1>ช่องทางการชำระเงิน</h1>
+
+</header>
+
+<div class="layout">
+
+<section class="control-panel">
+
+<h2>🦋 เลือกธีมการ์ด</h2>
+
+<div class="theme-options" id="themeOptions"></div>
+
+<p id="themeStatus"></p>
+
+<form id="paymentForm">
+
+<label for="customer">
+ชื่อลูกค้า / Username (ไม่บังคับ)
+</label>
+
+<input
+id="customer"
+maxlength="60"
+placeholder="เช่น คุณเหมียว"
+autocomplete="off"
+>
+
+<label for="amount">
+จำนวนเงิน (บาท)
+</label>
+
+<input
+id="amount"
+type="number"
+min="0.01"
+max="999999.99"
+step="0.01"
+inputmode="decimal"
+placeholder="0.00"
+required
+>
+
+<div class="quick" id="quick"></div>
+
+<button class="primary" type="submit">
+สร้าง QR Code
+</button>
+
+</form>
+
+<p id="status" role="status"></p>
+
+<details>
+
+<summary>
+ประวัติการสร้าง QR
+</summary>
+
+<label for="search">ค้นหาประวัติ</label>
+
+<input
+id="search"
+placeholder="ชื่อลูกค้า / ยอดเงิน"
+>
+
+<div id="history"></div>
+
+<div class="history-buttons">
+
+<button class="secondary" id="csv">
+ส่งออก CSV
+</button>
+
+<button class="secondary" id="clear">
+ล้างประวัติ
+</button>
+
+</div>
+
+<p class="hint">
+ประวัติเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น
+ไม่ใช่ประวัติยืนยันการชำระเงิน
+</p>
+
+</details>
+
+</section>
+
+<section class="preview" id="preview">
+
+<h2>ตัวอย่างการ์ดชำระเงิน</h2>
+
+<canvas
+id="card"
+width="1080"
+height="1920"
+aria-label="ช่องทางการชำระเงิน MeowShop"
+></canvas>
+
+<div class="actions">
+
+<button
+class="primary"
+id="save"
+disabled
+>
+บันทึกรูป PNG
+</button>
+
+<div class="tools">
+
+<button
+class="secondary"
+id="clean"
+disabled
+>
+บันทึกแบบไม่ทับ QR
+</button>
+
+<button
+class="secondary"
+id="share"
+disabled
+>
+แชร์รูป
+</button>
+
+<button
+class="secondary"
+id="copy"
+disabled
+>
+คัดลอกยอดเงิน
+</button>
+
+<button
+class="secondary"
+id="reset"
+>
+ล้างข้อมูล
+</button>
+
+</div>
+
+</div>
+
+<p class="hint">
+ตรวจสอบชื่อผู้รับและยอดเงินในแอปธนาคารก่อนยืนยันทุกครั้ง
+</p>
+
+</section>
+
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+
+<script>
+
+'use strict';
+
+/* ======================
+   ข้อมูลบัญชี
+====================== */
+
+const PHONE = '0991301221';
+
+const ACCOUNT = 'สรวงสุดา ศรีสุวรรณ์';
+
+const STORAGE = 'meowPaymentV3';
+
+const THEME_STORAGE = 'meowPaymentThemeV5';
+
+const $ = id => document.getElementById(id);
+
+const canvas = $('card');
+
+const c = canvas.getContext('2d');
+
+const amount = $('amount');
+
+const customer = $('customer');
+
+const status = $('status');
+
+let themeId = 'clove';
+
+let current = null;
+
+let ready = false;
+
+let records = [];
+
+let requestId = 0;
+
+/* ======================
+   ธีมทั้ง 4 แบบ
+====================== */
+
+const THEMES = {
+
+clove:{
+name:'Clove',
+desc:'ม่วงชมพูแฟนตาซี',
+bg:'#1b102c',
+mid:'#64346f',
+bottom:'#27143e',
+panel:'#2c1b40',
+fog:'#ce80ec',
+fog2:'#ec85c7',
+accent:'#e3b4ff',
+accent2:'#ffb7e2',
+rim:['#8457d9','#f6b5ea','#a8dfff','#a173d8'],
+dark:'#542365',
+markDark:[110,0,85],
+markLight:[255,183,229],
+paper:'#fffaff',
+notice:'#ffe4f7',
+wing:'#dfbaff',
+wing2:'#b9d9ff'
+},
+
+fairy:{
+name:'Pink Fairy',
+desc:'ชมพูหวานฟุ้งฟิ้ง',
+bg:'#40162f',
+mid:'#9b4c74',
+bottom:'#481933',
+panel:'#46233e',
+fog:'#f2a4ce',
+fog2:'#ff8ab4',
+accent:'#ffc0e0',
+accent2:'#ffe3f0',
+rim:['#ed77ac','#ffd4e8','#ffe6be','#d95a99'],
+dark:'#842751',
+markDark:[120,0,55],
+markLight:[255,190,214],
+paper:'#fff8fb',
+notice:'#ffe5ee',
+wing:'#ffd0f0',
+wing2:'#ffe7c8'
+},
+
+midnight:{
+name:'Midnight',
+desc:'ดำม่วงพรีเมียม',
+bg:'#101021',
+mid:'#322650',
+bottom:'#151124',
+panel:'#242036',
+fog:'#9260d6',
+fog2:'#bd79ec',
+accent:'#c9a8ff',
+accent2:'#bcbee9',
+rim:['#6f4adc','#d5c1ff','#a4b8ff','#8957ca'],
+dark:'#3e2c6f',
+markDark:[68,28,120],
+markLight:[216,200,255],
+paper:'#faf8ff',
+notice:'#e9e0ff',
+wing:'#c8b6ff',
+wing2:'#b5cfff'
+},
+
+icy:{
+name:'Icy Butterfly',
+desc:'ฟ้าลาเวนเดอร์',
+bg:'#14283d',
+mid:'#426b8e',
+bottom:'#202e51',
+panel:'#213b50',
+fog:'#7ccbeb',
+fog2:'#b9a3ef',
+accent:'#b8e6ff',
+accent2:'#dcd0ff',
+rim:['#69b6e4','#d0efff','#d7c1ff','#7b92ed'],
+dark:'#304e7e',
+markDark:[15,65,110],
+markLight:[185,226,255],
+paper:'#f7fcff',
+notice:'#e1f4ff',
+wing:'#b9eaff',
+wing2:'#d9c5ff'
+}
+
+};
+
+/* ======================
+   โหลดข้อมูลเดิม
+====================== */
+
+try{
+
+const savedTheme =
+localStorage.getItem(THEME_STORAGE);
+
+if(THEMES[savedTheme]){
+themeId = savedTheme;
+}
+
+const savedRecords = JSON.parse(
+localStorage.getItem(STORAGE) || '[]'
+);
+
+if(Array.isArray(savedRecords)){
+
+records = savedRecords.filter(r =>
+r &&
+typeof r.id === 'string' &&
+typeof r.name === 'string' &&
+Number.isFinite(Number(r.amount)) &&
+Number.isFinite(Number(r.time))
+).slice(0,100);
+
+}
+
+}catch(e){}
+
+/* ======================
+   โหลดโลโก้
+====================== */
+
+const logo = $('logo');
+
+const promptpay = new Image();
+
+promptpay.crossOrigin = 'anonymous';
+
+promptpay.onload = () => redraw();
+
+promptpay.src =
+'https://upload.wikimedia.org/wikipedia/commons/c/c5/PromptPay-logo.png';
+
+function logoState(){
+
+const ok =
+logo.complete && logo.naturalWidth > 0;
+
+logo.style.display =
+ok ? 'block' : 'none';
+
+$('logoFallback').hidden = ok;
+
+redraw();
+
+}
+
+logo.addEventListener('load',logoState);
+
+logo.addEventListener('error',logoState);
+
+/* ======================
+   เปลี่ยนธีม
+====================== */
+
+function renderThemes(){
+
+const root = $('themeOptions');
+
+root.replaceChildren();
+
+Object.entries(THEMES).forEach(([id,T])=>{
+
+const button = document.createElement('button');
+
+button.type = 'button';
+
+button.className =
+'theme-btn' + (id===themeId?' selected':'');
+
+button.dataset.theme = id;
+
+button.setAttribute(
+'aria-pressed',
+String(id===themeId)
+);
+
+const swatch = document.createElement('span');
+
+swatch.className = 'theme-color';
+
+swatch.style.background =
+'linear-gradient(140deg,'+T.rim.join(',')+')';
+
+const text = document.createElement('span');
+
+const name = document.createElement('span');
+
+name.className = 'theme-name';
+
+name.textContent = T.name;
+
+const desc = document.createElement('span');
+
+desc.className = 'theme-desc';
+
+desc.textContent = T.desc;
+
+text.append(name,desc);
+
+button.append(swatch,text);
+
+button.onclick = ()=>selectTheme(id);
+
+root.append(button);
+
+});
+
+}
+
+function selectTheme(id){
+
+if(!THEMES[id])return;
+
+themeId=id;
+
+const T=THEMES[id];
+
+const style=document.documentElement.style;
+
+style.setProperty('--bg',T.bg);
+
+style.setProperty('--glow',T.mid);
+
+style.setProperty('--panel',T.panel);
+
+style.setProperty('--accent',T.accent);
+
+style.setProperty('--accent2',T.accent2);
+
+style.setProperty('--line',T.accent+'75');
+
+style.setProperty('--dark',T.dark);
+
+$('themeStatus').textContent =
+'✦ ธีมที่เลือก: '+T.name;
+
+try{
+
+localStorage.setItem(THEME_STORAGE,id);
+
+}catch(e){}
+
+renderThemes();
+
+redraw();
+
+}
+
+/* ======================
+   ระบบ PromptPay
+====================== */
+
+function tlv(id,v){
+
+return id+
+String(v.length).padStart(2,'0')+
+v;
+
+}
+
+function crc(s){
+
+let n=65535;
+
+for(const ch of s){
+
+n^=ch.charCodeAt(0)<<8;
+
+for(let i=0;i<8;i++){
+
+n=((n<<1)^((n&32768)?4129:0))&65535;
+
+}
+
+}
+
+return n.toString(16)
+.toUpperCase()
+.padStart(4,'0');
+
+}
+
+function payload(a){
+
+const s=
+
+tlv('00','01')+
+
+tlv('01','12')+
+
+tlv(
+'29',
+tlv('00','A000000677010111')+
+tlv('01','0066'+PHONE.slice(1))
+)+
+
+tlv('53','764')+
+
+tlv('54',a)+
+
+tlv('58','TH')+
+
+'6304';
+
+return s+crc(s);
+
+}
+
+function money(v){
+
+return Number(v).toLocaleString('th-TH',{
+
+minimumFractionDigits:2,
+
+maximumFractionDigits:2
+
+});
+
+}
+
+function dateText(time){
+
+return new Date(time).toLocaleString(
+'th-TH',
+{
+timeZone:'Asia/Bangkok',
+hour12:false
+}
+);
+
+}
+
+/* ======================
+   เครื่องมือวาดภาพ
+====================== */
+
+function font(size,weight=500){
+
+return weight+' '+size+
+'px Mitr, sans-serif';
+
+}
+
+function text(
+t,x,y,size,color,
+weight=500,maxWidth=900
+){
+
+c.save();
+
+c.font=font(size,weight);
+
+c.fillStyle=color;
+
+c.textAlign='center';
+
+c.textBaseline='middle';
+
+c.fillText(t,x,y,maxWidth);
+
+c.restore();
+
+}
+
+function panel(
+x,y,w,h,r,fill,
+stroke=null,sw=1
+){
+
+c.beginPath();
+
+c.roundRect(x,y,w,h,r);
+
+if(fill){
+
+c.fillStyle=fill;
+
+c.fill();
+
+}
+
+if(stroke){
+
+c.strokeStyle=stroke;
+
+c.lineWidth=sw;
+
+c.stroke();
+
+}
+
+}
+
+function imageContain(
+img,x,y,w,h
+){
+
+if(!img.complete || !img.naturalWidth){
+
+return false;
+
+}
+
+const s=Math.min(
+w/img.naturalWidth,
+h/img.naturalHeight
+);
+
+const iw=img.naturalWidth*s;
+
+const ih=img.naturalHeight*s;
+
+c.drawImage(
+img,
+x+(w-iw)/2,
+y+(h-ih)/2,
+iw,
+ih
+);
+
+return true;
+
+}
+
+/* ======================
+   ผีเสื้อแฟนตาซี
+====================== */
+
+function butterfly(x,y,s,rot,T){
+
+c.save();
+
+c.translate(x,y);
+
+c.rotate(rot);
+
+c.scale(s,s);
+
+c.shadowColor=T.accent2;
+
+c.shadowBlur=16;
+
+for(const sign of [-1,1]){
+
+const g=c.createLinearGradient(
+0,0,sign*85,-45
+);
+
+g.addColorStop(0,T.wing2);
+
+g.addColorStop(1,T.wing);
+
+c.fillStyle=g;
+
+c.strokeStyle='#ffffffbb';
+
+c.lineWidth=1.3;
+
+c.beginPath();
+
+c.moveTo(0,0);
+
+c.bezierCurveTo(
+sign*19,-67,
+sign*93,-81,
+sign*82,-26
+);
+
+c.bezierCurveTo(
+sign*70,-2,
+sign*37,8,
+0,8
+);
+
+c.bezierCurveTo(
+sign*64,12,
+sign*65,66,
+sign*35,46
+);
+
+c.bezierCurveTo(
+sign*12,34,
+sign*3,12,
+0,8
+);
+
+c.closePath();
+
+c.fill();
+
+c.stroke();
+
+c.shadowBlur=0;
+
+c.beginPath();
+
+c.moveTo(0,5);
+
+c.quadraticCurveTo(
+sign*38,-33,
+sign*64,-50
+);
+
+c.moveTo(0,6);
+
+c.lineTo(sign*34,35);
+
+c.stroke();
+
+}
+
+c.strokeStyle='#fff5ff';
+
+c.lineWidth=3;
+
+c.beginPath();
+
+c.moveTo(0,-10);
+
+c.lineTo(0,29);
+
+c.moveTo(0,-8);
+
+c.quadraticCurveTo(-4,-22,-13,-26);
+
+c.moveTo(0,-8);
+
+c.quadraticCurveTo(4,-22,13,-26);
+
+c.stroke();
+
+c.restore();
+
+}
+
+/* ======================
+   ดาววิบวับบนรูป
+====================== */
+
+function sparkle(x,y,s,color){
+
+c.save();
+
+c.translate(x,y);
+
+c.fillStyle=color;
+
+c.beginPath();
+
+c.moveTo(0,-s);
+
+c.quadraticCurveTo(
+s*.18,-s*.18,s,0
+);
+
+c.quadraticCurveTo(
+s*.18,s*.18,0,s
+);
+
+c.quadraticCurveTo(
+-s*.18,s*.18,-s,0
+);
+
+c.quadraticCurveTo(
+-s*.18,-s*.18,0,-s
+);
+
+c.fill();
+
+c.restore();
+
+}
+
+/* ======================
+   พื้นหลังการ์ด
+====================== */
+
+function drawBackground(T){
+
+const g=c.createLinearGradient(
+0,0,1080,1920
+);
+
+g.addColorStop(0,T.bg);
+
+g.addColorStop(.48,T.mid);
+
+g.addColorStop(1,T.bottom);
+
+c.fillStyle=g;
+
+c.fillRect(0,0,1080,1920);
+
+const fogs=[
+
+[90,255,480,T.fog],
+
+[1040,630,510,T.fog2],
+
+[85,1470,465,T.fog2],
+
+[1020,1800,480,T.fog]
+
+];
+
+for(const [x,y,r,color] of fogs){
+
+const f=c.createRadialGradient(
+x,y,0,x,y,r
+);
+
+f.addColorStop(0,color+'65');
+
+f.addColorStop(1,color+'00');
+
+c.fillStyle=f;
+
+c.fillRect(0,0,1080,1920);
+
+}
+
+for(let i=0;i<125;i++){
+
+const x=44+(i*173.17)%992;
+
+const y=42+(i*223.41)%1836;
+
+c.fillStyle =
+i%3?'#ffffff60':'#ffffffdd';
+
+c.beginPath();
+
+c.arc(x,y,1+i%3,0,Math.PI*2);
+
+c.fill();
+
+if(i%14===0){
+
+sparkle(x,y,10,T.accent);
+
+}
+
+}
+
+panel(
+31,31,1018,1858,42,
+null,T.accent+'ad',3
+);
+
+butterfly(124,199,.72,-.35,T);
+
+butterfly(956,292,.62,.31,T);
+
+butterfly(102,1660,.67,-.33,T);
+
+butterfly(984,1810,.72,.32,T);
+
+}
+
+/* ======================
+   กรอบ QR ทั้ง 4 ด้าน
+====================== */
+
+function drawQR(q,T,watermark){
+
+const x=162;
+
+const y=568;
+
+const size=756;
+
+const rim=c.createLinearGradient(
+x,y,x+size,y+size
+);
+
+T.rim.forEach((color,i)=>{
+
+rim.addColorStop(
+i/(T.rim.length-1),
+color
+);
+
+});
+
+c.save();
+
+c.shadowColor=T.accent2;
+
+c.shadowBlur=26;
+
+panel(x,y,size,size,38,rim);
+
+c.restore();
+
+panel(
+x+39,
+y+45,
+size-78,
+size-90,
+19,
+'#ffffff'
+);
+
+const warning =
+'สำหรับโอนให้ร้าน MeowShop เท่านั้น';
+
+text(
+warning,
+540,y+22,
+24,T.dark,600,660
+);
+
+text(
+warning,
+540,y+size-22,
+24,T.dark,600,660
+);
+
+for(const [cx,rot] of [
+
+[x+19,-Math.PI/2],
+
+[x+size-19,Math.PI/2]
+
+]){
+
+c.save();
+
+c.translate(cx,y+size/2);
+
+c.rotate(rot);
+
+text(
+warning,
+0,0,
+24,T.dark,600,665
+);
+
+c.restore();
+
+}
+
+butterfly(x+8,y+7,.30,-.35,T);
+
+butterfly(
+x+size-8,
+y+size-7,
+.30,.30,T
+);
+
+if(!q){
+
+text(
+'กรอกยอดเงิน',
+540,y+size/2-25,
+47,T.dark,600,570
+);
+
+text(
+'เพื่อสร้าง QR Code',
+540,y+size/2+35,
+34,T.dark,400,570
+);
+
+return;
+
+}
+
+/* ======================
+   วาด QR Code
+====================== */
+
+const n=q.getModuleCount();
+
+const unit=Math.floor(660/(n+8));
+
+const side=unit*(n+8);
+
+const qx=Math.floor((1080-side)/2);
+
+const qy=Math.floor(y+(size-side)/2);
+
+c.fillStyle='#ffffff';
+
+c.fillRect(qx,qy,side,side);
+
+c.fillStyle='#000000';
+
+for(let r=0;r<n;r++){
+
+for(let k=0;k<n;k++){
+
+if(q.isDark(r,k)){
+
+c.fillRect(
+
+qx+(k+4)*unit,
+
+qy+(r+4)*unit,
+
+unit,
+
+unit
+
+);
+
+}
+
+}
+
+}
+
+if(!watermark)return;
+
+/* ======================
+   ลายน้ำทับ QR
+
+   รักษาโมดูลเข้มให้เข้ม
+   และโมดูลสว่างให้สว่าง
+====================== */
+
+const mask=document.createElement('canvas');
+
+mask.width=side;
+
+mask.height=side;
+
+const m=mask.getContext('2d');
+
+m.translate(side/2,side/2);
+
+m.rotate(-.13);
+
+m.textAlign='center';
+
+m.textBaseline='middle';
+
+m.fillStyle='#ffffff';
+
+m.font=font(48,600);
+
+m.fillText(
+'QR สำหรับโอนให้ร้าน',
+0,-32,
+side*.69
+);
+
+m.font=font(57,600);
+
+m.fillText(
+'MeowShop เท่านั้น',
+0,30,
+side*.70
+);
+
+const alpha=m.getImageData(
+0,0,side,side
+).data;
+
+const image=c.getImageData(
+qx,qy,side,side
+);
+
+const d=image.data;
+
+for(
+let yy=4*unit;
+yy<(n+4)*unit;
+yy++
+){
+
+for(
+let xx=4*unit;
+xx<(n+4)*unit;
+xx++
+){
+
+const i=(yy*side+xx)*4;
+
+const a=alpha[i+3]/255;
+
+if(!a)continue;
+
+const dark=d[i]<128;
+
+const target=dark
+?T.markDark
+:T.markLight;
+
+for(let j=0;j<3;j++){
+
+d[i+j]=Math.round(
+
+d[i+j]*(1-a)+target[j]*a
+
+);
+
+}
+
+}
+
+}
+
+c.putImageData(image,qx,qy);
+
+}
+
+/* ======================
+   ชื่อลูกค้าแบบขึ้นบรรทัด
+====================== */
+
+function drawCustomer(name,T){
+
+if(!name)return;
+
+const full='ลูกค้า : '+name;
+
+c.save();
+
+c.font=font(30,400);
+
+if(c.measureText(full).width<=790){
+
+c.restore();
+
+text(
+full,540,1570,
+30,T.dark,400,790
+);
+
+return;
+
+}
+
+const chars=
+typeof Intl.Segmenter==='function'
+
+?Array.from(
+new Intl.Segmenter('th',{
+granularity:'grapheme'
+}).segment(full),
+x=>x.segment
+)
+
+:Array.from(full);
+
+let lines=[''];
+
+for(const ch of chars){
+
+const k=lines.length-1;
+
+if(
+c.measureText(lines[k]+ch).width>790
+&& lines[k]
+){
+
+lines.push(ch);
+
+}else{
+
+lines[k]+=ch;
+
+}
+
+}
+
+c.restore();
+
+text(
+lines[0],540,1559,
+30,T.dark,400,790
+);
+
+text(
+lines.slice(1).join(''),
+540,1591,
+30,T.dark,400,790
+);
+
+}
+
+/* ======================
+   วาดการ์ดหลัก 1080x1920
+====================== */
+
+function draw(
+q=null,
+record=null,
+watermark=true
+){
+
+const T=THEMES[themeId];
+
+c.clearRect(0,0,1080,1920);
+
+drawBackground(T);
+
+/* โลโก้ร้าน */
+
+if(!imageContain(
+logo,
+215,58,650,218
+)){
+
+text(
+'MeowShop',
+540,166,
+102,T.accent2,600,650
+);
+
+}
+
+text(
+'ช่องทางการชำระเงิน',
+540,307,
+54,'#ffffff',600,850
+);
+
+/* พื้นที่สีขาว */
+
+c.save();
+
+c.shadowColor=T.accent2+'80';
+
+c.shadowBlur=38;
+
+panel(
+87,366,906,1255,48,
+T.paper
+);
+
+c.restore();
+
+/* โลโก้ PromptPay */
+
+if(!imageContain(
+promptpay,
+373,404,334,101
+)){
+
+panel(
+382,404,316,78,13,
+'#123c61'
+);
+
+text(
+'PromptPay',
+540,443,
+42,'#ffffff',600,290
+);
+
+text(
+'พร้อมเพย์',
+540,500,
+24,T.dark,500,290
+);
+
+}
+
+text(
+'QR สำหรับโอนให้ร้าน MeowShop เท่านั้น',
+540,537,
+31,T.dark,600,805
+);
+
+/* QR Code */
+
+drawQR(q,T,watermark);
+
+/* ยอดเงินแยกจากกรอบ */
+
+text(
+'ยอดชำระ',
+540,1362,
+28,T.dark,500
+);
+
+const total=record
+
+?money(record.amount)+' บาท'
+
+:'— บาท';
+
+text(
+total,
+540,1423,
+74,T.dark,600,790
+);
+
+/* เส้นคั่น */
+
+c.strokeStyle=T.rim[0]+'55';
+
+c.lineWidth=2;
+
+c.beginPath();
+
+c.moveTo(161,1478);
+
+c.lineTo(919,1478);
+
+c.stroke();
+
+/* ชื่อบัญชี */
+
+text(
+'ชื่อบัญชี : '+ACCOUNT,
+540,1518,
+36,T.dark,600,790
+);
+
+if(record){
+
+drawCustomer(record.name,T);
+
+}
+
+/* ข้อความด้านล่าง */
+
+text(
+'ตรวจสอบชื่อผู้รับและยอดเงินก่อนยืนยัน',
+540,1668,
+29,'#ffffff',500,835
+);
+
+panel(
+102,1710,876,94,28,
+T.notice
+);
+
+text(
+'กรุณาส่งสลิปทุกครั้งหลังชำระเงิน',
+540,1757,
+38,T.dark,600,817
+);
+
+if(record){
+
+text(
+
+record.id+' • '+dateText(record.time),
+
+540,1844,
+
+25,'#ffffff',400,860
+
+);
+
+}
+
+}
+
+function redraw(){
+
+if(current && ready){
+
+draw(current.q,current.r);
+
+}else{
+
+draw();
+
+}
+
+}
+
+/* ======================
+   สร้างและยกเลิก QR
+====================== */
+
+function toggle(v){
+
+ready=v;
+
+for(const id of [
+
+'save','clean','copy','share'
+
+]){
+
+$(id).disabled=!v;
+
+}
+
+}
+
+function invalidate(){
+
+requestId++;
+
+toggle(false);
+
+current=null;
+
+draw();
+
+status.textContent='กรุณาสร้าง QR ใหม่';
+
+}
+
+amount.addEventListener(
+'input',invalidate
+);
+
+customer.addEventListener(
+'input',invalidate
+);
+
+async function generate(old=null){
+
+const req=++requestId;
+
+toggle(false);
+
+current=null;
+
+draw();
+
+const a=Number(amount.value);
+
+const name=customer.value.trim();
+
+if(
+
+!Number.isFinite(a)||
+
+a<0.01||
+
+a>999999.99||
+
+Math.abs(
+a*100-Math.round(a*100)
+)>0.000001
+
+){
+
+status.textContent =
+'กรุณากรอกยอดเงินให้ถูกต้อง';
+
+return;
+
+}
+
+status.textContent='กำลังสร้าง QR...';
+
+try{
+
+if(document.fonts){
+
+await Promise.race([
+
+document.fonts.ready,
+
+new Promise(
+r=>setTimeout(r,1600)
+)
+
+]);
+
+}
+
+if(req!==requestId)return;
+
+const record=old||{
+
+name:name,
+
+amount:a.toFixed(2),
+
+time:Date.now(),
+
+id:'MW-'+Date.now()
+.toString(36)
+.toUpperCase()
+
+};
+
+const q=qrcode(0,'H');
+
+q.addData(
+payload(
+Number(record.amount).toFixed(2)
+)
+);
+
+q.make();
+
+current={
+q:q,
+r:record
+};
+
+toggle(true);
+
+draw(q,record);
+
+status.textContent =
+'สร้าง QR เรียบร้อย กรุณาตรวจสอบก่อนส่ง';
+
+if(!old){
+
+records.unshift(record);
+
+records=records.slice(0,100);
+
+persist();
+
+renderHistory();
+
+}
+
+if(window.innerWidth<=760){
+
+$('preview').scrollIntoView({
+
+behavior:matchMedia(
+'(prefers-reduced-motion: reduce)'
+).matches?'auto':'smooth',
+
+block:'start'
+
+});
+
+}
+
+}catch(e){
+
+toggle(false);
+
+current=null;
+
+draw();
+
+status.textContent =
+'สร้าง QR ไม่สำเร็จ กรุณาลองใหม่';
+
+console.error(e);
+
+}
+
+}
+
+$('paymentForm').addEventListener(
+'submit',
+e=>{
+
+e.preventDefault();
+
+generate();
+
+}
+);
+
+/* ======================
+   บันทึกรูปและแชร์
+====================== */
+
+function download(blob,name){
+
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement('a');
+
+a.href=url;
+
+a.download=name;
+
+document.body.append(a);
+
+a.click();
+
+a.remove();
+
+setTimeout(
+()=>URL.revokeObjectURL(url),
+30000
+);
+
+}
+
+function exportImage(
+clean=false,
+share=false
+){
+
+if(!ready || !current)return;
+
+const {q,r}=current;
+
+try{
+
+if(clean){
+
+draw(q,r,false);
+
+}
+
+const fileName=
+
+'MeowShop-'+
+
+r.amount+'-'+
+
+r.id+'-'+
+
+themeId+
+
+(clean?'-clean':'')+
+
+'.png';
+
+canvas.toBlob(async blob=>{
+
+if(!blob){
+
+status.textContent =
+'บันทึกรูปไม่สำเร็จ';
+
+return;
+
+}
+
+if(
+share &&
+navigator.share &&
+navigator.canShare
+){
+
+const file=new File(
+[blob],
+fileName,
+{type:'image/png'}
+);
+
+if(navigator.canShare({
+files:[file]
+})){
+
+try{
+
+await navigator.share({
+files:[file]
+});
+
+return;
+
+}catch(e){
+
+if(e.name==='AbortError')return;
+
+}
+
+}
+
+}
+
+download(blob,fileName);
+
+},'image/png');
+
+}catch(e){
+
+status.textContent =
+'บันทึกรูปไม่สำเร็จ';
+
+}finally{
+
+if(clean)redraw();
+
+}
+
+}
+
+$('save').onclick =
+()=>exportImage();
+
+$('clean').onclick =
+()=>exportImage(true);
+
+$('share').onclick =
+()=>exportImage(false,true);
+
+$('reset').onclick=()=>{
+
+amount.value='';
+
+customer.value='';
+
+invalidate();
+
+status.textContent='ล้างข้อมูลแล้ว';
+
+amount.focus();
+
+};
+
+$('copy').onclick=async()=>{
+
+if(!current)return;
+
+try{
+
+await navigator.clipboard.writeText(
+current.r.amount
+);
+
+status.textContent='คัดลอกยอดเงินแล้ว';
+
+}catch(e){
+
+status.textContent =
+'ไม่สามารถคัดลอกยอดเงินได้';
+
+}
+
+};
+
+/* ======================
+   ปุ่มเลือกยอดเงินด่วน
+====================== */
+
+for(const n of [
+
+99,105,110,130,
+
+179,180,200,300
+
+]){
+
+const b=document.createElement('button');
+
+b.type='button';
+
+b.textContent='฿'+n;
+
+b.onclick=()=>{
+
+amount.value=n;
+
+invalidate();
+
+};
+
+$('quick').append(b);
+
+}
+
+/* ======================
+   ระบบประวัติ
+====================== */
+
+function persist(){
+
+try{
+
+localStorage.setItem(
+STORAGE,
+JSON.stringify(records)
+);
+
+}catch(e){
+
+status.textContent =
+'ไม่สามารถบันทึกประวัติในเครื่องนี้ได้';
+
+}
+
+}
+
+function renderHistory(){
+
+const root=$('history');
+
+root.replaceChildren();
+
+const term=
+$('search').value.toLowerCase();
+
+const filtered=records.filter(r=>
+
+(
+r.name+' '+
+r.amount+' '+
+r.id
+).toLowerCase().includes(term)
+
+);
+
+for(const r of filtered){
+
+const div=document.createElement('div');
+
+div.className='entry';
+
+const info=document.createElement('div');
+
+info.textContent=
+
+(r.name||'ไม่ระบุชื่อ')+
+
+' • ฿'+money(r.amount)+
+
+' • '+dateText(r.time);
+
+div.append(info);
+
+const restore=document.createElement('button');
+
+restore.className='secondary';
+
+restore.textContent='เรียกคืน';
+
+restore.onclick=()=>{
+
+customer.value=r.name;
+
+amount.value=r.amount;
+
+generate(r);
+
+};
+
+const remove=document.createElement('button');
+
+remove.className='secondary';
+
+remove.textContent='ลบ';
+
+remove.onclick=()=>{
+
+records=records.filter(
+item=>item.id!==r.id
+);
+
+persist();
+
+renderHistory();
+
+};
+
+div.append(restore,remove);
+
+root.append(div);
+
+}
+
+if(!root.children.length){
+
+const p=document.createElement('p');
+
+p.className='hint';
+
+p.textContent='ไม่มีประวัติ';
+
+root.append(p);
+
+}
+
+}
+
+$('search').oninput=renderHistory;
+
+$('clear').onclick=()=>{
+
+if(confirm('ล้างประวัติทั้งหมดหรือไม่?')){
+
+records=[];
+
+persist();
+
+renderHistory();
+
+}
+
+};
+
+/* ======================
+   ส่งออก CSV
+====================== */
+
+$('csv').onclick=()=>{
+
+const cell=v=>
+
+'"'+String(v)
+
+.replace(/^[=+@-]/,"'$&")
+
+.replace(/"/g,'""')+'"';
+
+const rows=[
+
+[
+'ชื่อลูกค้า',
+'ยอดเงิน',
+'เวลา',
+'เลขอ้างอิง'
+],
+
+...records.map(r=>[
+
+r.name,
+
+r.amount,
+
+new Date(r.time).toISOString(),
+
+r.id
+
+])
+
+];
+
+const content=
+
+'\ufeff'+rows.map(
+
+r=>r.map(cell).join(',')
+
+).join('\r\n');
+
+download(
+
+new Blob(
+[content],
+{type:'text/csv;charset=utf-8'}
+),
+
+'MeowShop-history.csv'
+
+);
+
+};
+
+/* ======================
+   แอนิเมชันดาว
+====================== */
+
+for(let i=0;i<32;i++){
+
+const star=document.createElement('span');
+
+star.className='star';
+
+star.textContent=
+i%3?'·':'✦';
+
+star.style.left=
+(i*37%100)+'%';
+
+star.style.top=
+(i*19%100)+'%';
+
+star.style.animationDelay=
+(-i*.3)+'s';
+
+$('stars').append(star);
+
+}
+
+/* ======================
+   เริ่มต้นเว็บไซต์
+====================== */
+
+selectTheme(themeId);
+
+renderHistory();
+
+logoState();
+
+if(document.fonts){
+
+Promise.all([
+
+document.fonts.load('400 30px Mitr'),
+
+document.fonts.load('500 38px Mitr'),
+
+document.fonts.load('600 48px Mitr')
+
+]).then(redraw).catch(()=>{});
+
+}
+
+</script>
+
+</body>
+</html>
